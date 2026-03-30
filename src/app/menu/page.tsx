@@ -1,4 +1,5 @@
 import SectionHeader from "@/components/SectionHeader";
+import { MenuItemCard } from "@/components/ItemCard";
 
 export const metadata = {
   title: "Menu | Street Eats I-10",
@@ -6,20 +7,48 @@ export const metadata = {
 };
 
 const menuItems = {
-  "Our Signature Wraps": [
-    { name: "Chef Special Wrap", desc: "Our signature chicken wrap with secret sauces, fresh veggies, and melted cheese.", price: "Rs 650", tag: "Best Seller" },
-    { name: "BBQ Wrap", desc: "Smoky BBQ chicken chunks, caramelized onions, and signature BBQ sauce.", price: "Rs 550" },
-    { name: "Butter Chicken Wrap", desc: "Rich and creamy butter chicken filling wrapped in a soft, freshly toasted tortilla.", price: "Rs 600" },
-    { name: "Seekh Kebab Wrap", desc: "Juicy beef seekh kebabs with mint chutney and fresh salad.", price: "Rs 500" },
+  "Grilled Wraps": [
+    { name: "BBQ Wrap", desc: "Smoky BBQ chicken with fresh veggies.", price: "Rs 350", tag: "Popular" },
+    { name: "Zinger Wrap", desc: "Crispy fried chicken zinger wrap.", price: "Rs 380", tag: "Best Seller" },
+    { name: "Seekh Kabab Wrap", desc: "Juicy seekh kabab with chutney.", price: "Rs 300" },
+    { name: "Chicken Sausage Wrap", desc: "Grilled chicken sausage wrap.", price: "Rs 250" },
+    { name: "Beef Sausage Wrap", desc: "Grilled beef sausage wrap.", price: "Rs 250" },
+    { name: "Street Eats Mix Wrap", desc: "Our signature mix of all meats.", price: "Rs 450", tag: "Must Try" },
+    { name: "Meat Loaf Wrap", desc: "Special meat loaf recipe wrap.", price: "Rs 350" },
+  ],
+  "Afghani Burgers": [
+    { name: "BBQ Burger", desc: "Classic Afghani style BBQ burger.", price: "Rs 350" },
+    { name: "Zinger Burger", desc: "Crispy zinger chicken in Afghani bread.", price: "Rs 380", tag: "New" },
+    { name: "Chicken Sausage Burger", desc: "Chicken sausage Afghani burger.", price: "Rs 250" },
+    { name: "Beef Sausage Burger", desc: "Beef sausage Afghani burger.", price: "Rs 250" },
+    { name: "Seekh Kabab Burger", desc: "Seekh kabab loaded burger.", price: "Rs 300" },
+    { name: "Meat Loaf Burger", desc: "Meat loaf special Afghani burger.", price: "Rs 350" },
   ],
   "Loaded Fries": [
-    { name: "Loaded Fries", desc: "Crispy fries topped with grilled chicken chunks, jalapeños, olives, and signature sauce.", price: "Rs 550", tag: "Must Try" },
-    { name: "Pizza Fries", desc: "Fries baked with pizza sauce, pepperoni, mozzarella, and oregano.", price: "Rs 700" },
-    { name: "Afghan Special Fries", desc: "Fries tossed in special Afghan spices and served with garlic mayo.", price: "Rs 450" },
+    { name: "BBQ Fries", desc: "Fries topped with BBQ chicken chunks.", price: "Rs 300" },
+    { name: "Seekh kabab Fries", desc: "Loaded with seekh kabab chunks.", price: "Rs 250" },
+    { name: "Pizza Fries (Small)", desc: "Baked with pizza sauce and cheese.", price: "Rs 350", tag: "Popular" },
+    { name: "Pizza Fries (Large)", desc: "Large serving of our cheesy pizza fries.", price: "Rs 600" },
+    { name: "Street Eats Special Fries", desc: "The ultimate loaded fries experience.", price: "Rs 450", tag: "Must Try" },
+    { name: "Plain Fries", desc: "Classic salted fries.", price: "Rs 150" },
   ],
-  "Deals & Combos": [
-    { name: "Student Deal", desc: "1 Wrap (Any) + Regular Fries + 345ml Drink", price: "Rs 800", tag: "Value" },
-    { name: "Midnight Platter", desc: "2 Wraps + Large Loaded Fries + 2 Drinks", price: "Rs 1500" },
+  "Shawarma": [
+    { name: "Grilled Shawarma", desc: "Special grilled chicken shawarma.", price: "Rs 350" },
+    { name: "Shawarma", desc: "Classic chicken shawarma.", price: "Rs 250" },
+  ],
+  "Deals": [
+    { name: "Deal 1", desc: "2 BBQ Wraps", price: "Rs 650", tag: "Value" },
+    { name: "Deal 2", desc: "1 Seekh Wrap + 1 Chicken Sausage Wrap", price: "Rs 500" },
+    { name: "Deal 3", desc: "1 BBQ Wrap + 1 Pizza Fries (Small)", price: "Rs 650", tag: "Hot" },
+    { name: "Deal 4", desc: "2 BBQ Wraps + 1 Chicken Sausage Wrap + 1 BBQ Fries", price: "Rs 1100" },
+    { name: "Deal 5", desc: "3 BBQ Wraps + 1 Zinger Wrap + 1 Pizza Fries (Small)", price: "Rs 1500", tag: "Party" },
+  ],
+  "Extras & Drinks": [
+    { name: "Make it a Meal", desc: "Add Drink + Fries to any item.", price: "Rs 150", tag: "Recommended" },
+    { name: "Add Zinger Chicken", desc: "Extra zinger piece.", price: "Rs 150" },
+    { name: "Add BBQ Chicken", desc: "Extra BBQ chicken chunks.", price: "Rs 100" },
+    { name: "Cold Drink (Can)", desc: "Pepsi / 7up", price: "Rs 90" },
+    { name: "Cold Drink 1.5L", desc: "Family size Pepsi", price: "Rs 230" },
   ]
 };
 
@@ -34,18 +63,12 @@ export default function MenuPage() {
             <h3 className="text-3xl font-bold text-white mb-8 pb-2 border-b border-white/10">{category}</h3>
             <div className="grid md:grid-cols-2 gap-6">
               {items.map((item, idx) => (
-                <div key={idx} className="bg-neutral-900 border border-white/5 rounded-2xl p-6 flex flex-col sm:flex-row justify-between gap-4 hover:border-primary/30 transition-colors">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-2">
-                      <h4 className="text-xl font-bold text-white">{item.name}</h4>
-                      {item.tag && <span className="px-2 py-0.5 bg-primary/20 text-primary text-xs font-bold rounded-md">{item.tag}</span>}
-                    </div>
-                    <p className="text-gray-400 text-sm">{item.desc}</p>
-                  </div>
-                  <div className="flex items-center sm:items-start justify-end sm:w-24 shrink-0">
-                    <span className="text-xl font-bold text-primary">{item.price}</span>
-                  </div>
-                </div>
+                <MenuItemCard key={idx} item={{
+                  name: item.name,
+                  desc: item.desc,
+                  price: item.price,
+                  tag: 'tag' in item ? item.tag as string : undefined
+                }} />
               ))}
             </div>
           </section>

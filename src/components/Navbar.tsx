@@ -2,10 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ShoppingBag } from "lucide-react";
+import { useAppContext } from "@/context/AppContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { cart, setIsCartDrawerOpen } = useAppContext();
+  const cartItemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -34,14 +37,17 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Link
-              href="https://wa.me/923359988880"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-bold hover:bg-yellow-500 transition-colors shadow-[0_0_15px_rgba(250,204,21,0.3)]"
+            <button
+              onClick={() => setIsCartDrawerOpen(true)}
+              className="relative flex items-center justify-center bg-primary text-primary-foreground p-3 rounded-full hover:bg-yellow-500 transition-colors shadow-[0_0_15px_rgba(250,204,21,0.3)] cursor-pointer"
             >
-              Order Now
-            </Link>
+              <ShoppingBag className="w-6 h-6" />
+              {cartItemCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-white text-black text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-primary">
+                  {cartItemCount}
+                </span>
+              )}
+            </button>
           </div>
           <div className="md:hidden flex items-center">
             <button
@@ -67,15 +73,16 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="px-3 pt-4">
-            <Link
-              href="https://wa.me/923359988880"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-center bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition-colors"
-              onClick={() => setIsOpen(false)}
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                setIsCartDrawerOpen(true);
+              }}
+              className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold hover:bg-yellow-500 transition-colors cursor-pointer"
             >
-              Order Now
-            </Link>
+              <ShoppingBag className="w-5 h-5" />
+              View Cart {cartItemCount > 0 ? `(${cartItemCount})` : ""}
+            </button>
           </div>
         </div>
       )}

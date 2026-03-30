@@ -4,6 +4,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import { AppProvider } from "@/context/AppContext";
+import AuthModal from "@/components/AuthModal";
+import CartDrawer from "@/components/CartDrawer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,12 +37,16 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-background text-foreground flex flex-col overflow-x-hidden">
-        <Navbar />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <FloatingWhatsApp />
-        <Footer />
+        <AppProvider>
+          <Navbar />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <AuthModal />
+          <CartDrawer />
+          <FloatingWhatsApp />
+          <Footer />
+        </AppProvider>
       </body>
     </html>
   );

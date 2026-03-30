@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Star, ChevronRight, Utensils, Clock, MapPin } from "lucide-react";
 import OpenIndicator from "@/components/OpenIndicator";
 import SectionHeader from "@/components/SectionHeader";
+import { PopularItemCard } from "@/components/ItemCard";
 
 export default function Home() {
   return (
@@ -57,9 +58,9 @@ export default function Home() {
 
             <div className="mt-12 flex items-center gap-4">
               <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map((i) => (
+                {["A N", "U T", "S K", "N T"].map((letter, i) => (
                   <div key={i} className="w-10 h-10 rounded-full border-2 border-black bg-gray-800 flex items-center justify-center overflow-hidden">
-                    <span className="text-xs font-bold text-gray-400">User</span>
+                    <span className="text-xs font-bold text-gray-400">{letter}</span>
                   </div>
                 ))}
               </div>
@@ -131,23 +132,11 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { name: "Chef Special Wrap", desc: "Our signature chicken wrap with secret sauces, fresh veggies, and melted cheese.", price: "Rs 650", tag: "Best Seller" },
-              { name: "Loaded Fries", desc: "Crispy fries topped with grilled chicken chunks, jalapeños, olives, and signature sauce.", price: "Rs 550", tag: "Must Try" },
-              { name: "Butter Chicken Wrap", desc: "Rich and creamy butter chicken filling wrapped in a soft, freshly toasted tortilla.", price: "Rs 600", tag: null },
+              { name: "Zinger Wrap", desc: "Crispy fried chicken zinger wrap with signature sauce.", price: "Rs 380", tag: "Best Seller" },
+              { name: "Street Eats Special Fries", desc: "The ultimate loaded fries experience with all the toppings.", price: "Rs 450", tag: "Must Try" },
+              { name: "Deal 3", desc: "1 BBQ Wrap + 1 Pizza Fries (Small).", price: "Rs 650", tag: "Hot Deal" },
             ].map((item, idx) => (
-              <div key={idx} className="bg-black border border-white/10 rounded-2xl p-6 hover:border-primary/50 transition-colors group relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-[100px] -z-10 group-hover:bg-primary/10 transition-colors"></div>
-                {item.tag && <span className="inline-block px-3 py-1 bg-primary text-black text-xs font-bold rounded-full mb-4">{item.tag}</span>}
-                <div className={!item.tag ? "mt-8" : ""}></div>
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">{item.name}</h3>
-                <p className="text-gray-400 text-sm mb-6 h-16">{item.desc}</p>
-                <div className="flex justify-between items-center">
-                  <span className="text-lg font-bold text-white">{item.price}</span>
-                  <Link href="/menu" className="text-primary hover:text-white transition-colors text-sm font-semibold flex items-center">
-                    Order <ChevronRight className="w-4 h-4 ml-1" />
-                  </Link>
-                </div>
-              </div>
+              <PopularItemCard key={idx} item={item} />
             ))}
           </div>
 
